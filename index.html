@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>StoreManager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>StoreManager</h2>
+        <ul>
+            <li onclick="showPage('sell')">🛒 Bán hàng</li>
+            <li onclick="showPage('product')">📦 Sản phẩm</li>
+            <li onclick="showPage('history')">📜 Lịch sử hóa đơn</li>
+        </ul>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+        <!-- BÁN HÀNG -->
+        <div id="sell" class="page active">
+            <h2>Tạo Đơn Hàng</h2>
+
+            <div class="product-grid" id="productGrid"></div>
+
+            <h3>Danh sách mặt hàng đã chọn</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Giá</th>
+                        <th>Thành tiền</th>
+                        <th>Xóa</th>
+                    </tr>
+                </thead>
+                <tbody id="cartTable"></tbody>
+            </table>
+
+            <h3>Tổng tiền: <span id="total">0</span> đ</h3>
+
+            <button class="btn success" onclick="checkout()">Thanh toán</button>
+        </div>
+
+        <!-- SẢN PHẨM -->
+        <div id="product" class="page">
+    <h2>Quản Lý Sản Phẩm</h2>
+
+   <div class="input-group">
+    <input type="text" id="productName" placeholder="Tên sản phẩm (VD: gạo st25)">
+    <input type="number" id="productPrice" placeholder="Giá">
+    <input type="number" id="productStock" placeholder="Số lượng">
+    <button class="btn" onclick="addProduct()">Thêm</button>
+</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tên</th>
+                <th>Giá</th>
+                <th>Tồn kho</th>
+                <th>Xóa</th>
+            </tr>
+        </thead>
+        <tbody id="productTable"></tbody>
+    </table>
+</div>
+
+        <!-- LỊCH SỬ -->
+        <div id="history" class="page">
+            <h2>Lịch sử hóa đơn</h2>
+            <div id="historyList"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+<!-- POPUP -->
+<div id="popup" class="popup hidden">
+    <div class="popup-content">
+        <p id="popupText"></p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+    
+</div>
+</body>
+</html>
